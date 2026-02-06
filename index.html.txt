@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PocketOption Signals</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: white;
+            font-family: sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+        .label { font-size: 14px; color: #94a3b8; margin-bottom: 5px; }
+        select {
+            width: 100%;
+            padding: 12px;
+            background: #1e293b;
+            border: 1px solid #334155;
+            color: white;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        .btn {
+            background: #334155;
+            color: #94a3b8;
+            padding: 15px;
+            text-align: center;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            margin-top: 10px;
+        }
+        .btn.active { background: #0891b2; color: white; }
+        .signal-box {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 20px;
+            border: 1px solid #334155;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <span>PocketOption</span>
+    </div>
+
+    <div>
+        <div class="label">Select instrument</div>
+        <select id="instrument">
+            <option>Select instrument</option>
+            <option>EUR/USD</option>
+            <option>GBP/USD</option>
+            <option>BTC/USDT</option>
+        </select>
+    </div>
+
+    <div>
+        <div class="label">Expiration time</div>
+        <select id="time">
+            <option>1 minute</option>
+            <option>5 minutes</option>
+        </select>
+    </div>
+
+    <button class="btn active" onclick="getSignal()">Get Signal</button>
+
+    <div class="signal-box">
+        <div style="display: flex; justify-content: space-between;">
+            <span>Signal</span>
+            <span id="model-val">Model: —</span>
+        </div>
+        <p id="result" style="margin-top: 15px; color: #94a3b8;">Waiting for action...</p>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand(); // Раскрыть на весь экран
+
+        function getSignal() {
+            const res = document.getElementById('result');
+            res.innerHTML = "Analyzing...";
+            res.style.color = "#fbbf24";
+            
+            setTimeout(() => {
+                const directions = ['UP ⬆️', 'DOWN ⬇️'];
+                const randomDir = directions[Math.floor(Math.random() * directions.length)];
+                res.innerHTML = "Signal: " + randomDir;
+                res.style.color = randomDir.includes('UP') ? '#22c55e' : '#ef4444';
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
